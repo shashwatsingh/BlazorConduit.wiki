@@ -8,7 +8,12 @@ In addition, it uses [Fluxor](https://github.com/mrpmorris/fluxor), a Flux/Redux
 
 ### Application overview
 
-Application functionality, in-scope/out-of-scope things and screenshots.
+This application allows people to read articles that different users have writter
+in the application. Reading an article doesn't require registration but writing 
+does. The server-side functions -- persistence, roles, registration, etc. -- are
+done via an external service; client-side functions are implemented in this codebase.
+
+You can also find [screenshots](./Screenshots) of different pages in the application.
 
 ### Running locally
 
