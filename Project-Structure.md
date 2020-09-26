@@ -16,7 +16,7 @@ For your reference, here's the project structure as shown in Visual Studio:
 
 ## Pages
 
-Each page in the application has its own dedicated `.razor` file, is found in `Pages` folder. For example, when a user visits the home page, `Pages\Index.razor` is navigated.
+Each page in the application has its own dedicated `.razor` file, is found in `Pages` folder. For example, when a user visits the home page, `Pages\Index.razor` is navigated (see Navigation for more details).
 
 ### Navigation
 
@@ -28,7 +28,9 @@ For example, `Pages\Index.razor` has `@page "/"` which is why the router loads i
 
 ## Components
 
-Components are the primary building blocks. When we consider the `Index.razor` page, each numbered region below is a component with following names:
+Components are flexible and lightweight. They can be nested, reused, and shared among projects. A component in Blazor is formally referred to as a Razor component.
+
+When we consider the `Index.razor` page, each numbered region below is a component with following names:
 
     1. NavMenu (in `Shared\NavMenu.razor`)
     2. NavLink (built-in)
@@ -42,7 +44,12 @@ Looking at the same page from the lense of component tree (or how Blazor will lo
 ![Index Page - Components View](./images/index_component_tree.png)
 
 ## Services
-...
+This folder supporting code; some important bits:
+
+- `StateFacade` helps dispatch appropriate events. It also instantiates the right `Action`s.
+
+- `ConduitApiService` is a wrapper around an `HttpClient`.
 
 ## Store
-...
+
+Contents are split into two halves: the actual container class for storing entity's state and a `Fluzor.Feature` that registers individual store with Fluxor.
