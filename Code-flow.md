@@ -21,3 +21,23 @@ In general, if the dispatched action requires talking to an external system then
 
 The GetArticles interaction can be summarised as:
 
+
+- Dispatcher: Medium to raise an event
+
+- Direction of dispatching an event: 
+
+  A) an event raised by a view (StateFacade) is: aimed at an effect
+  B) an event riased by an effect is aimed at reducer
+  C) an event raised by a view (StateFacade) is: updating state
+
+This can be outlined as follows.
+
+```    
+               (------- A -------)(--------- B ---------)
+               -> event -> effect -> event -> reducer -> state
+              /
+state ->   ui
+              \
+               -> event -> reducer -> state
+               (------------ C -----------)
+```
